@@ -1,0 +1,20 @@
+# Reuses the CI/CD component from:
+# https://gitlab.maibornwolff.de/components/mw-cicd/-/blob/main/templates/build-maks/docs.md
+
+include:
+  - component: $CI_SERVER_FQDN/components/mw-cicd/build-maks@~latest
+    inputs:
+      stage: custom-build
+      tags:
+        - open-source
+        - ai-dev
+        - test-app
+      image-tag: latest
+      dockerfile: ./Dockerfile
+      context: $CI_PROJECT_DIR
+      # Customize rules for build job
+      rules:
+        - if: '$CI_COMMIT_BRANCH == "main"'
+          when: on_success
+
+stages: [custom-build]
